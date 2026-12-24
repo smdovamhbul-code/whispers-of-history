@@ -9,10 +9,11 @@ import userRoutes from "./routes/userRoutes.js";
 dotenv.config();
 
 const app = express();
-app.get("/", (req, res) => {
-    res.send("Whispers of History Backend is running!");
-  });
 const PORT = process.env.PORT || 5000;
+
+app.get("/", (req, res) => {
+  res.send("Whispers of History Backend is running!");
+});
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -35,7 +36,10 @@ app.use(
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "OK", message: "Whispers of History API işləyir" });
+  res.json({
+    status: "OK",
+    message: "Whispers of History API işləyir",
+  });
 });
 
 app.use("/api/auth", authRoutes);
@@ -44,14 +48,20 @@ app.use("/api/users", userRoutes);
 
 async function startServer() {
   try {
-    if (!process.env.MONGO_URI) {
+    const mongoUri = (process.env.MONGO_URI || "")
+      .trim()
+      .replace(/^MONGO_URI\s*=\s*/i, "")
+      .replace(/^["']|["']$/g, "");
+
+    if (!mongoUri) {
       throw new Error("MONGO_URI mühit dəyişəni təyin edilməyib");
     }
-    await mongoose.connect(process.env.MONGO_URI);
+
+    await mongoose.connect(mongoUri);
     console.log("MongoDB bağlantısı uğurludur");
 
     app.listen(PORT, () => {
-      console.log(`Server http://localhost:${PORT} ünvanında işləyir`);
+      console.log(`Server ${PORT} portunda işləyir`);
     });
   } catch (error) {
     console.error("Server başladılarkən xəta:", error.message);
