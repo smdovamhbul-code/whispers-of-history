@@ -1,0 +1,62 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import authRoutes from "./routes/authRoutes.js";
+import historyRoutes from "./routes/historyRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+
+dotenv.config();
+
+const app = express();
+app.get("/", (req, res) => {
+    res.send("Whispers of History Backend is running!");
+  });
+const PORT = process.env.PORT || 5000;
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("CORS siyasəti bu ünvana icazə vermir"));
+      }
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "OK", message: "Whispers of History API işləyir" });
+});
+
+app.use("/api/auth", authRoutes);
+app.use("/api/histories", historyRoutes);
+app.use("/api/users", userRoutes);
+
+async function startServer() {
+  try {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI mühit dəyişəni təyin edilməyib");
+    }
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB bağlantısı uğurludur");
+
+    app.listen(PORT, () => {
+      console.log(`Server http://localhost:${PORT} ünvanında işləyir`);
+    });
+  } catch (error) {
+    console.error("Server başladılarkən xəta:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
