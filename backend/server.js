@@ -16,9 +16,10 @@ app.get("/", (req, res) => {
 });
 
 const allowedOrigins = [
-  "http://localhost:5173",
-  process.env.CLIENT_URL,
-].filter(Boolean);
+    "http://localhost:5173",
+    "https://whispers-of-history-site-2026.vercel.app",
+    process.env.CLIENT_URL,
+  ].filter(Boolean);
 
 app.use(
   cors({
