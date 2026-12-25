@@ -2,7 +2,12 @@ import {
   BrowserRouter,
   Route,
   Routes,
+  Navigate,
+  Outlet,
 } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "./store/store";
+
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -11,6 +16,20 @@ import AdminUsersPage from "./pages/AdminUsersPage";
 import RegisterPage from "./pages/RegisterPage";
 import SearchPage from "./SearchPage";
 import HistoryDetailPage from "./pages/HistoryDetailPage";
+
+function AdminRoute() {
+  const user = useSelector((state: RootState) => state.auth.user);
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role !== "admin") {
+    return <Navigate to="/" replace />;
+  }
+
+  return <Outlet />;
+}
 
 function SimplePage({
   title,
@@ -37,6 +56,7 @@ export function App() {
           <Route path="history/:id" element={<HistoryDetailPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
+
           <Route
             path="profile"
             element={
@@ -46,17 +66,20 @@ export function App() {
               />
             }
           />
-          <Route path="admin" element={<AdminPage />} />
-          <Route path="admin/users" element={<AdminUsersPage />} />
-          <Route
-            path="admin/history"
-            element={
-              <SimplePage
-                title="Tarixi Məlumatlar"
-                description="Tarixi qeydlərin idarəedilməsi."
-              />
-            }
-          />
+
+          <Route element={<AdminRoute />}>
+            <Route path="admin" element={<AdminPage />} />
+            <Route path="admin/users" element={<AdminUsersPage />} />
+            <Route
+              path="admin/history"
+              element={
+                <SimplePage
+                  title="Tarixi Məlumatlar"
+                  description="Tarixi qeydlərin idarəedilməsi."
+                />
+              }
+            />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
