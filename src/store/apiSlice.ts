@@ -7,6 +7,7 @@ export interface HistoryItem {
   title: string;
   category: "period" | "figure" | "event";
   period: string;
+  eventDate?: string;
   summary: string;
   content: string;
   imageUrl?: string;
@@ -17,6 +18,7 @@ export interface HistoryPayload {
   title: string;
   category: "period" | "figure" | "event";
   period: string;
+  eventDate?: string;
   summary: string;
   content: string;
   imageUrl?: string;
@@ -49,6 +51,7 @@ export const apiSlice = createApi({
         body: credentials,
       }),
     }),
+
     register: builder.mutation<
       { token: string; user: AuthUser },
       { name: string; email: string; password: string }
@@ -59,21 +62,26 @@ export const apiSlice = createApi({
         body: userData,
       }),
     }),
+
     getHistories: builder.query<
-    HistoryItem[],
-    { q?: string; category?: string } | void
-  >({
-    query: (params) => {
-      const searchParams = new URLSearchParams();
-      if (params && typeof params === "object") {
-        if (params.q) searchParams.set("q", params.q);
-        if (params.category) searchParams.set("category", params.category);
-      }
-      const queryString = searchParams.toString();
-      return queryString ? `/histories?${queryString}` : "/histories";
-    },
-    providesTags: ["History"],
-  }),
+      HistoryItem[],
+      { q?: string; category?: string } | void
+    >({
+      query: (params) => {
+        const searchParams = new URLSearchParams();
+
+        if (params && typeof params === "object") {
+          if (params.q) searchParams.set("q", params.q);
+          if (params.category) searchParams.set("category", params.category);
+        }
+
+        const queryString = searchParams.toString();
+
+        return queryString ? `/histories?${queryString}` : "/histories";
+      },
+      providesTags: ["History"],
+    }),
+
     createHistory: builder.mutation<HistoryItem, HistoryPayload>({
       query: (body) => ({
         url: "/histories",
@@ -82,6 +90,7 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["History"],
     }),
+
     updateHistory: builder.mutation<
       HistoryItem,
       { id: string; data: Partial<HistoryPayload> }
@@ -93,6 +102,7 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["History"],
     }),
+
     deleteHistory: builder.mutation<{ message: string; id: string }, string>({
       query: (id) => ({
         url: `/histories/${id}`,
@@ -100,10 +110,12 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["History"],
     }),
+
     getUsers: builder.query<AuthUser[], void>({
       query: () => "/users",
       providesTags: ["Users"],
     }),
+
     updateUserRole: builder.mutation<
       AuthUser,
       { id: string; role: "user" | "admin" }

@@ -23,6 +23,7 @@ export default function AdminPage() {
     "event"
   );
   const [period, setPeriod] = useState("");
+  const [eventDate, setEventDate] = useState("");
   const [summary, setSummary] = useState("");
   const [content, setContent] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -33,6 +34,7 @@ export default function AdminPage() {
     setTitle("");
     setCategory("event");
     setPeriod("");
+    setEventDate("");
     setSummary("");
     setContent("");
     setImageUrl("");
@@ -43,15 +45,16 @@ export default function AdminPage() {
     title: string;
     category: "period" | "figure" | "event";
     period: string;
+    eventDate?: string;
     summary: string;
     content: string;
     imageUrl?: string;
   }) {
-
     setEditingId(item._id);
     setTitle(item.title);
     setCategory(item.category);
     setPeriod(item.period);
+    setEventDate(item.eventDate || "");
     setSummary(item.summary);
     setContent(item.content);
     setImageUrl(item.imageUrl || "");
@@ -61,23 +64,26 @@ export default function AdminPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
+    const data = {
+      title,
+      category,
+      period,
+      eventDate: category === "event" ? eventDate : "",
+      summary,
+      content,
+      imageUrl,
+    };
+
     try {
       if (editingId) {
         await updateHistory({
           id: editingId,
-          data: { title, category, period, summary, content, imageUrl },
+          data,
         }).unwrap();
 
         alert("Tarixi məlumat yeniləndi!");
       } else {
-        await createHistory({
-          title,
-          category,
-          period,
-          summary,
-          content,
-          imageUrl,
-        }).unwrap();
+        await createHistory(data).unwrap();
 
         alert("Tarixi məlumat uğurla əlavə edildi!");
       }
@@ -147,6 +153,23 @@ export default function AdminPage() {
             onChange={(e) => setPeriod(e.target.value)}
             required
           />
+
+          {category === "event" && (
+            <div>
+              <label className="block text-sm text-[#5b3928] mb-2">
+                Hadisənin günü və ayı (MM-DD)
+              </label>
+              <input
+                type="text"
+                className="w-full p-3 border rounded"
+                placeholder="Məsələn: 05-28"
+                value={eventDate}
+                onChange={(e) => setEventDate(e.target.value)}
+                pattern="(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])"
+                title="Tarixi MM-DD formatında yazın. Məsələn: 05-28"
+              />
+            </div>
+          )}
 
           <textarea
             className="w-full p-3 border rounded"

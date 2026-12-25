@@ -17,6 +17,15 @@ const historySchema = new mongoose.Schema(
       required: [true, "Dövr və ya tarix aralığı mütləqdir"],
       trim: true,
     },
+    eventDate: {
+      type: String,
+      trim: true,
+      match: [
+        /^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/,
+        "Tarix MM-DD formatında olmalıdır",
+      ],
+      default: "",
+    },
     summary: {
       type: String,
       required: [true, "Qısa xülasə mütləqdir"],
