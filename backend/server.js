@@ -44,6 +44,10 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use((err, req, res, next) => {
+    console.error("SERVER XƏTASI:", err.message);
+    res.status(500).json({ message: err.message });
+  });
 app.use("/api/histories", historyRoutes);
 app.use("/api/users", userRoutes);
 
