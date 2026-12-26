@@ -1,4 +1,4 @@
-﻿import {
+import {
   BrowserRouter,
   Route,
   Routes,
@@ -17,6 +17,7 @@ import RegisterPage from "./pages/RegisterPage";
 import ProfilePage from "./pages/ProfilePage";
 import SearchPage from "./SearchPage";
 import HistoryDetailPage from "./pages/HistoryDetailPage";
+import ArchiveCategoryPage from "./pages/ArchiveCategoryPage";
 
 function AdminRoute() {
   const user = useSelector((state: RootState) => state.auth.user);
@@ -54,6 +55,7 @@ export function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="search" element={<SearchPage />} />
+          <Route path="archive/:category" element={<ArchiveCategoryPage />} />
           <Route path="history/:id" element={<HistoryDetailPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />

@@ -113,20 +113,20 @@ export function HomePage() {
           Arxivə son əlavə olunanlar
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {histories.slice(0, 6).map((history) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {histories.slice(0, 4).map((history) => (
             <Link
               key={history._id}
               to={`/history/${history._id}`}
-              className="border border-border-vintage bg-parchment p-4 hover:border-ink transition"
+              className="h-40 overflow-hidden flex flex-col border border-border-vintage bg-parchment p-4 hover:border-ink transition"
             >
-              <p className="font-serif font-bold">{history.title}</p>
+              <p className="font-serif font-bold line-clamp-2">{history.title}</p>
 
-              <p className="text-sm text-ink-muted mt-2">
+              <p className="text-sm text-ink-muted mt-2 line-clamp-3">
                 {history.summary}
               </p>
 
-              <span className="text-xs text-sepia-dark mt-3 block">
+              <span className="text-xs text-sepia-dark mt-auto pt-3 block truncate">
                 {history.period}
               </span>
             </Link>
@@ -147,23 +147,23 @@ export function HomePage() {
           <div className="flex items-center justify-between border-b border-ink pb-2 mb-4">
             <h3 className="text-xl font-bold">Tarixi Dövrlər</h3>
 
-            <Link to="/search" className="text-xs underline hover:text-sepia">
+            <Link to="/archive/period" className="text-xs underline hover:text-sepia">
               Hamısına bax →
             </Link>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            {featuredPeriods.map((period) => (
+            {featuredPeriods.slice(0, 4).map((period) => (
               <Link
                 key={period._id}
                 to={`/history/${period._id}`}
-                className="border border-border-vintage bg-parchment p-3 hover:border-ink transition"
+                className="h-32 overflow-hidden flex flex-col justify-center border border-border-vintage bg-parchment p-3 hover:border-ink transition"
               >
-                <p className="font-serif font-bold text-sm">
+                <p className="font-serif font-bold text-sm line-clamp-2">
                   {period.title}
                 </p>
 
-                <p className="text-xs text-ink-muted mt-1">
+                <p className="text-xs text-ink-muted mt-1 line-clamp-1">
                   {period.period}
                 </p>
               </Link>
@@ -176,27 +176,27 @@ export function HomePage() {
           <div className="flex items-center justify-between border-b border-ink pb-2 mb-4">
             <h3 className="text-xl font-bold">Tarixi Şəxsiyyətlər</h3>
 
-            <Link to="/search" className="text-xs underline hover:text-sepia">
+            <Link to="/archive/figure" className="text-xs underline hover:text-sepia">
               Hamısına bax →
             </Link>
           </div>
 
-          <div className="space-y-3">
-            {featuredFigures.map((person) => (
+          <div className="grid grid-cols-2 gap-3">
+            {featuredFigures.slice(0, 4).map((person) => (
               <Link
                 key={person._id}
                 to={`/history/${person._id}`}
-                className="block border border-border-vintage bg-parchment p-3 hover:border-ink transition"
+                className="h-32 overflow-hidden flex flex-col justify-center border border-border-vintage bg-parchment p-3 hover:border-ink transition"
               >
                 <div className="flex items-center justify-between">
-                  <p className="font-serif font-bold">{person.title}</p>
+                  <p className="font-serif font-bold line-clamp-1">{person.title}</p>
 
                   <span className="text-xs text-ink-muted">
                     {person.period}
                   </span>
                 </div>
 
-                <p className="text-xs text-sepia-dark mt-0.5">
+                <p className="text-xs text-sepia-dark mt-0.5 line-clamp-2">
                   {person.summary}
                 </p>
               </Link>
@@ -209,30 +209,28 @@ export function HomePage() {
           <div className="flex items-center justify-between border-b border-ink pb-2 mb-4">
             <h3 className="text-xl font-bold">Mühüm Hadisələr</h3>
 
-            <Link to="/search" className="text-xs underline hover:text-sepia">
+            <Link to="/archive/event" className="text-xs underline hover:text-sepia">
               Hamısına bax →
             </Link>
           </div>
 
-          <ul className="space-y-3">
-            {featuredEvents.map((ev) => (
-              <li
+          <div className="grid grid-cols-2 gap-3">
+            {featuredEvents.slice(0, 4).map((ev) => (
+              <Link
                 key={ev._id}
-                className="border-b border-border-vintage/60 pb-2 last:border-b-0"
+                to={`/history/${ev._id}`}
+                className="h-32 overflow-hidden flex flex-col justify-center border border-border-vintage bg-parchment p-3 hover:border-ink transition"
               >
-                <Link
-                  to={`/history/${ev._id}`}
-                  className="flex items-start gap-3 hover:text-sepia transition"
-                >
+                <div className="flex flex-col gap-2">
                   <span className="font-serif font-bold text-sepia-dark min-w-11">
                     {ev.period}
                   </span>
 
-                  <span className="text-sm">{ev.title}</span>
-                </Link>
-              </li>
+                  <span className="text-sm line-clamp-2">{ev.title}</span>
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
     </div>
