@@ -1,21 +1,29 @@
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useSelector } from "react-redux";
-import type { RootState } from "../store/store";
+import { useSelector, useDispatch } from "react-redux";
+import type { RootState, AppDispatch } from "../store/store";
+import { logout } from "../store/authSlice";
 
 export function Layout() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
 
   const user = useSelector((state: RootState) => state.auth.user);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+
     if (query.trim()) {
       navigate(`/search?q=${encodeURIComponent(query.trim())}`);
     } else {
       navigate("/search");
     }
+  };
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/");
   };
 
   return (
@@ -54,9 +62,17 @@ export function Layout() {
 
         <nav className="bg-ink text-parchment mt-2 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/" className="hover:text-gold-accent transition">Ana səhifə</Link>
-            <Link to="/search" className="hover:text-gold-accent transition">Axtarış</Link>
-            <Link to="/history/napoleon" className="hover:text-gold-accent transition">Şəxsiyyətlər</Link>
+            <Link to="/" className="hover:text-gold-accent transition">
+              Ana səhifə
+            </Link>
+
+            <Link to="/search" className="hover:text-gold-accent transition">
+              Axtarış
+            </Link>
+
+            <Link to="/history/napoleon" className="hover:text-gold-accent transition">
+              Şəxsiyyətlər
+            </Link>
 
             {user?.role === "admin" && (
               <Link to="/admin" className="hover:text-gold-accent transition">
@@ -67,12 +83,22 @@ export function Layout() {
 
           <div className="flex items-center gap-4">
             {user ? (
-              <span>{user.name}</span>
+              <>
+                <span>{user.name}</span>
+
+                <button
+                  onClick={handleLogout}
+                  className="hover:text-gold-accent transition cursor-pointer"
+                >
+                  Çıxış
+                </button>
+              </>
             ) : (
               <>
                 <Link to="/login" className="hover:text-gold-accent transition">
                   Daxil ol
                 </Link>
+
                 <Link
                   to="/register"
                   className="bg-sepia text-paper px-3 py-1 text-xs uppercase tracking-wider hover:bg-sepia-dark transition"
@@ -94,6 +120,7 @@ export function Layout() {
           <p className="font-serif italic text-lg text-ink">
             “Tarix yalnız keçmiş deyil, həm də gələcəyin yoludur.”
           </p>
+
           <p className="text-xs text-ink-muted mt-1">
             Whispers of History ©
           </p>
