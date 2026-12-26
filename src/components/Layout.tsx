@@ -55,7 +55,6 @@ export function Layout() {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link to="/">Ana səhifə</Link>
             <Link to="/search">Axtarış</Link>
-            <Link to="/history/napoleon">Şəxsiyyətlər</Link>
 
             {user?.role === "admin" && (
               <>
