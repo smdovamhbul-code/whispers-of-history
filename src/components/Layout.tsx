@@ -1,23 +1,16 @@
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import type { RootState, AppDispatch } from "../store/store";
-import { logout } from "../store/authSlice";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
 
 export function Layout() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
-  const dispatch = useDispatch<AppDispatch>();
   const user = useSelector((state: RootState) => state.auth.user);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-  };
-
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate("/");
   };
 
   return (
@@ -66,10 +59,7 @@ export function Layout() {
 
           <div className="flex items-center gap-4">
             {user ? (
-              <>
-                <span>{user.name}</span>
-                <button onClick={handleLogout}>Çıxış</button>
-              </>
+              <Link to="/profile">Profil</Link>
             ) : (
               <>
                 <Link to="/login">Daxil ol</Link>
@@ -89,9 +79,7 @@ export function Layout() {
           <p className="font-serif italic text-lg text-ink">
             “Tarix yalnız keçmiş deyil, həm də gələcəyin yoludur.”
           </p>
-          <p className="text-xs text-ink-muted mt-1">
-            Whispers of History ©
-          </p>
+          <p className="text-xs text-ink-muted mt-1">Whispers of History ©</p>
         </div>
       </footer>
     </div>

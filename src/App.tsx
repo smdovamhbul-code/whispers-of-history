@@ -1,4 +1,4 @@
-import {
+﻿import {
   BrowserRouter,
   Route,
   Routes,
@@ -14,6 +14,7 @@ import LoginPage from "./pages/LoginPage";
 import AdminPage from "./pages/AdminPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
 import RegisterPage from "./pages/RegisterPage";
+import ProfilePage from "./pages/ProfilePage";
 import SearchPage from "./SearchPage";
 import HistoryDetailPage from "./pages/HistoryDetailPage";
 
@@ -57,15 +58,7 @@ export function App() {
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
 
-          <Route
-            path="profile"
-            element={
-              <SimplePage
-                title="İstifadəçi Profili"
-                description="Şəxsi məlumatlarınız."
-              />
-            }
-          />
+          <Route path="profile" element={<ProfilePage />} />
 
           <Route element={<AdminRoute />}>
             <Route path="admin" element={<AdminPage />} />
