@@ -70,12 +70,7 @@ export function HomePage() {
               Arxivdə axtarış et →
             </Link>
 
-            <Link
-              to="/history/napoleon"
-              className="border border-ink text-ink px-5 py-2.5 text-sm font-medium hover:bg-parchment-dark transition"
-            >
-              Napoleon Bonaparte nümunəsi
-            </Link>
+           
           </div>
         </div>
 
