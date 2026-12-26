@@ -8,17 +8,11 @@ export function Layout() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-
   const user = useSelector((state: RootState) => state.auth.user);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (query.trim()) {
-      navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-    } else {
-      navigate("/search");
-    }
+    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
   };
 
   const handleLogout = () => {
@@ -30,7 +24,7 @@ export function Layout() {
     <div className="min-h-screen bg-parchment text-ink flex flex-col">
       <header className="max-w-6xl w-full mx-auto px-4 pt-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-4">
-          <p className="font-serif italic text-sm text-ink-muted text-center md:text-left">
+          <p className="font-serif italic text-sm text-ink-muted">
             "The stories time almost forgot."
           </p>
 
@@ -43,41 +37,31 @@ export function Layout() {
           <form onSubmit={handleSearch} className="w-full md:w-56">
             <div className="flex border border-ink bg-paper px-3 py-1.5">
               <input
-                type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Axtarış..."
-                className="w-full bg-transparent text-sm outline-none placeholder:text-ink-muted"
+                className="w-full bg-transparent text-sm outline-none"
               />
-              <button type="submit" className="text-sm font-semibold pl-2 cursor-pointer">
-                🔍
-              </button>
+              <button type="submit">🔍</button>
             </div>
           </form>
         </div>
 
         <div className="border-y border-ink py-1 text-center text-xs tracking-[0.25em] uppercase text-ink-muted">
-          № 01 &nbsp;|&nbsp; TARİXİN SƏHİFƏLƏRİ &nbsp;|&nbsp; 2026
+          № 01 | TARİXİN SƏHİFƏLƏRİ | 2026
         </div>
 
         <nav className="bg-ink text-parchment mt-2 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/" className="hover:text-gold-accent transition">
-              Ana səhifə
-            </Link>
-
-            <Link to="/search" className="hover:text-gold-accent transition">
-              Axtarış
-            </Link>
-
-            <Link to="/history/napoleon" className="hover:text-gold-accent transition">
-              Şəxsiyyətlər
-            </Link>
+            <Link to="/">Ana səhifə</Link>
+            <Link to="/search">Axtarış</Link>
+            <Link to="/history/napoleon">Şəxsiyyətlər</Link>
 
             {user?.role === "admin" && (
-              <Link to="/admin" className="hover:text-gold-accent transition">
-                Admin
-              </Link>
+              <>
+                <Link to="/admin">Admin</Link>
+                <Link to="/admin/users">İstifadəçilər</Link>
+              </>
             )}
           </div>
 
@@ -85,26 +69,12 @@ export function Layout() {
             {user ? (
               <>
                 <span>{user.name}</span>
-
-                <button
-                  onClick={handleLogout}
-                  className="hover:text-gold-accent transition cursor-pointer"
-                >
-                  Çıxış
-                </button>
+                <button onClick={handleLogout}>Çıxış</button>
               </>
             ) : (
               <>
-                <Link to="/login" className="hover:text-gold-accent transition">
-                  Daxil ol
-                </Link>
-
-                <Link
-                  to="/register"
-                  className="bg-sepia text-paper px-3 py-1 text-xs uppercase tracking-wider hover:bg-sepia-dark transition"
-                >
-                  Qeydiyyat
-                </Link>
+                <Link to="/login">Daxil ol</Link>
+                <Link to="/register">Qeydiyyat</Link>
               </>
             )}
           </div>
@@ -120,7 +90,6 @@ export function Layout() {
           <p className="font-serif italic text-lg text-ink">
             “Tarix yalnız keçmiş deyil, həm də gələcəyin yoludur.”
           </p>
-
           <p className="text-xs text-ink-muted mt-1">
             Whispers of History ©
           </p>
