@@ -127,6 +127,14 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Users"],
     }),
+
+    deleteUser: builder.mutation<{ message: string }, string>({
+      query: (id) => ({
+        url: `/users/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Users"],
+    }),
   }),
 });
 
@@ -139,4 +147,5 @@ export const {
   useDeleteHistoryMutation,
   useGetUsersQuery,
   useUpdateUserRoleMutation,
+  useDeleteUserMutation,
 } = apiSlice;
