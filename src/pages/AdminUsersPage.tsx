@@ -103,7 +103,7 @@ import {
   
                         <button
                           type="button"
-                          disabled={isDeleting || isCurrentUser}
+                          disabled={isDeleting || isCurrentUser || user.role === "admin"}
                           onClick={() => handleDelete(userId, user.name)}
                           style={{
                             backgroundColor: "#b91c1c",

@@ -51,6 +51,18 @@ router.delete("/:id", protect, adminOnly, async (req, res) => {
       });
     }
 
+    const userToDelete = await User.findById(req.params.id);
+
+    if (!userToDelete) {
+      return res.status(404).json({ message: "İstifadəçi tapılmadı" });
+    }
+
+    if (userToDelete.role === "admin") {
+      return res.status(403).json({
+        message: "Admin hesablarını silmək mümkün deyil",
+      });
+    }
+
     const deletedUser = await User.findByIdAndDelete(req.params.id);
 
     if (!deletedUser) {
@@ -59,7 +71,9 @@ router.delete("/:id", protect, adminOnly, async (req, res) => {
 
     return res.json({ message: "İstifadəçi uğurla silindi" });
   } catch {
-    return res.status(400).json({ message: "İstifadəçi silinərkən xəta baş verdi" });
+    return res
+      .status(400)
+      .json({ message: "İstifadəçi silinərkən xəta baş verdi" });
   }
 });
 
