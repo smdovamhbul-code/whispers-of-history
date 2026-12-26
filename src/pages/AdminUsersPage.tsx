@@ -105,7 +105,15 @@ import {
                           type="button"
                           disabled={isDeleting || isCurrentUser}
                           onClick={() => handleDelete(userId, user.name)}
-                          className="w-full bg-red-700 text-white px-4 py-2 rounded-lg hover:bg-red-800 disabled:opacity-50"
+                          style={{
+                            backgroundColor: "#b91c1c",
+                            color: "#ffffff",
+                            width: "100%",
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            border: "none",
+                            cursor: "pointer",
+                          }}
                         >
                           Sil
                         </button>
