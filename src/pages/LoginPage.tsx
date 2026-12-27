@@ -1,30 +1,20 @@
+import { useState, type FormEvent } from "react";
 import { useDispatch } from "react-redux";
 import { setCredentials } from "../store/authSlice";
-import { useState } from "react";
+import { useLoginMutation } from "../store/apiSlice";
 
 export default function LoginPage() {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
+  const [login, { isLoading }] = useLoginMutation();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        alert(data.message || "Giriş uğursuz oldu");
-        return;
-      }
+      const data = await login({ email, password }).unwrap();
 
       dispatch(
         setCredentials({
@@ -36,7 +26,8 @@ export default function LoginPage() {
       alert("Uğurla daxil oldunuz!");
       window.location.href = "/";
     } catch (error) {
-      alert("Serverlə əlaqə yaratmaq mümkün olmadı");
+      console.error("LOGIN ERROR:", error);
+      alert("Daxil olmaq mümkün olmadı. Email və şifrəni yoxlayın.");
     }
   };
 
@@ -76,9 +67,10 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="w-full bg-[#6b4632] text-white p-3 rounded-lg hover:bg-[#503322]"
+          disabled={isLoading}
+          className="w-full bg-[#6b4632] text-white p-3 rounded-lg hover:bg-[#503322] disabled:opacity-50"
         >
-          Daxil ol
+          {isLoading ? "Gözləyin..." : "Daxil ol"}
         </button>
       </form>
     </div>
